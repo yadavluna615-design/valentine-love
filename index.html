@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Forever Love ❤️</title>
+
+<style>
+body{
+  margin:0;
+  background:black;
+  color:white;
+  font-family:Segoe UI, sans-serif;
+  text-align:center; /* removed overflow hidden */
+}
+
+.screen{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:20px;
+  overflow-y:auto; /* ⭐ allows scroll so buttons never hide */
+}
+
+.hidden{display:none}
+
+/* floating hearts */
+.float{
+  position:absolute;
+  font-size:22px;
+  animation:floatUp 10s linear infinite;
+  opacity:0.7;
+}
+@keyframes floatUp{
+  from{transform:translateY(0)}
+  to{transform:translateY(-120vh)}
+}
+
+/* START */
+#start{
+  background:radial-gradient(circle,#ffdde1,#ee9ca7);
+  color:#6b0f1a;
+}
+
+.heart-btn{
+  width:95px;height:95px;border-radius:50%;
+  background:rgba(255,255,255,0.4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:42px;cursor:pointer;
+  box-shadow:0 0 40px pink;
+}
+
+/* LOVE LETTER */
+#surprise{background:linear-gradient(#ffd6e7,#ffc0cb)}
+
+.letter{
+  background:rgba(255,255,255,0.85);
+  color:#5a1a2a;
+  padding:40px;
+  border-radius:18px;
+  max-width:420px;
+  font-family:Georgia,serif;
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+  line-height:1.7;
+}
+
+.btn{
+  margin-top:20px;
+  padding:12px 26px;
+  border:none;border-radius:30px;
+  background:linear-gradient(45deg,#ff4b7d,#ff7aa2);
+  color:white;cursor:pointer;
+  box-shadow:0 0 15px rgba(255,105,180,0.6);
+  transition:.3s;
+}
+.btn:hover{transform:scale(1.08)}
+
+/* JOURNEY MEMORIES DESIGN */
+.journey-title{
+  font-size:42px;
+  color:#ff9ac1;
+  margin-bottom:18px;
+  text-shadow:0 0 25px rgba(255,105,180,0.8);
+}
+
+.journey-gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+  gap:14px;
+  max-width:520px;
+}
+
+.memory{
+  width:100%;
+  height:120px;
+  object-fit:cover;
+  border-radius:18px;
+  opacity:0;
+  transform:scale(0.6);
+  transition:all 0.8s ease;
+  box-shadow:0 0 20px rgba(255,105,180,0.6);
+}
+
+.memory.show{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* FINAL VIDEO */
+#final{background:radial-gradient(circle,#1a001f,#000)}
+video{width:250px;border-radius:20px;box-shadow:0 0 25px pink}
+
+/* GIFT */
+#gift{background:radial-gradient(circle,#2b0033,#000)}
+.gift-img{
+  width:260px;border-radius:20px;
+  box-shadow:0 0 30px pink;margin-bottom:15px;
+}
+
+/* MARRIAGE */
+#marriage{background:radial-gradient(circle,#3a003f,#000)}
+
+.gallery{
+  display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:20px
+}
+.gallery img{
+  width:130px;height:130px;object-fit:cover;border-radius:16px;
+  box-shadow:0 0 20px pink;transition:.3s;
+}
+.gallery img:hover{transform:scale(1.07)}
+
+/* HUG FINAL */
+#hug{background:black}
+#hug img{
+  width:260px;border-radius:22px;
+  box-shadow:0 0 40px rgba(255,105,180,0.6);
+  margin:20px 0;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+/* floating hearts background */
+for(let i=0;i<25;i++){
+ let h=document.createElement("div");
+ h.className="float";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"vw";
+ h.style.top=Math.random()*100+"vh";
+ document.body.appendChild(h);
+}
+</script>
+
+<!-- START -->
+<div class="screen" id="start">
+<h1>Happy Valentine’s Day Jaan ❤️</h1>
+<p>Every heartbeat whispers your name…</p>
+<div class="heart-btn" onclick="openSurprise()">❤️</div>
+</div>
+
+<!-- LOVE LETTER -->
+<div class="screen hidden" id="surprise">
+<div class="letter">
+<h2>My Inner Heart saying 💌</h2>
+<p>
+No matter how far the distance is,<br>
+my heart always finds you.<br>
+You are my today, my tomorrow,<br>
+and every beautiful dream in between. ❤️
+</p>
+<button class="btn" onclick="startJourney()">Begin Our Journey</button>
+</div>
+</div>
+
+<!-- JOURNEY / OUR MEMORIES -->
+<div class="screen hidden" id="journey">
+
+  <h1 class="journey-title">Our Memories ❤️</h1>
+
+  <div class="journey-gallery">
+    <img src="m1.jpeg" class="memory">
+    <img src="m2.jpeg" class="memory">
+    <img src="m3.jpeg" class="memory">
+    <img src="m4.jpeg" class="memory">
+    <img src="m5.jpeg" class="memory">
+    <img src="m6.jpeg" class="memory">
+    <img src="m7.jpeg" class="memory">
+    <img src="m8.jpeg" class="memory">
+    <img src="m9.jpeg" class="memory">
+    <img src="m10.jpeg" class="memory">
+    <img src="m11.jpeg" class="memory">
+    <img src="m12.jpeg" class="memory">
+  </div>
+
+</div>
+
+<!-- FINAL VIDEO -->
+<div class="screen hidden" id="final">
+<h1>Forever Yours Jaan❤️</h1>
+<video autoplay loop muted playsinline>
+<source src="luna4.mp4" type="video/mp4">
+</video>
+<br><br>
+<button class="btn" onclick="openGift()">Open Your Gift 🎁</button>
+</div>
+
+<!-- GIFT -->
+<div class="screen hidden" id="gift">
+<img src="luna9.png" class="gift-img">
+<h2>For You, My Love 💝</h2>
+<p>
+You are the most beautiful gift of my life.<br>
+You are my today, my tomorrow, and my forever.<br>
+In every lifetime, in every world,<br>
+I will always choose only you. ❤️
+</p>
+<button class="btn" onclick="openMarriage()">After Marriage Life 💍</button>
+</div>
+
+<!-- MARRIAGE -->
+<div class="screen hidden" id="marriage">
+<h2>Our Life After Marriage 💍</h2>
+<p>
+We fought, we cried, we misunderstood…<br>
+but our love never became less.<br><br>
+
+Life tested us with fights, distance, and quiet tears,<br>
+yet it could never take away the love we share.<br><br>
+
+In every lifetime, through every storm,<br>
+I will still choose you My Love ❤️
+</p>
+
+<div class="gallery">
+<img src="a1.jpg">
+<img src="a2.jpg">
+<img src="a3.jpg">
+<img src="a4.jpg">
+</div>
+
+<br>
+<button class="btn" onclick="openHug()">Our Forever 🤍</button>
+</div>
+
+<!-- HUG FINAL -->
+<div class="screen hidden" id="hug">
+<h1>Together Forever ❤️</h1>
+
+<img src="jibas.jpg">
+
+<p style="max-width:340px; line-height:1.7;">
+No matter how many storms come in life…<br>
+we will always find our way back<br>
+into each other’s arms. 💖
+<br><br>
+<b>Forever… you and me.</b>
+</p>
+</div>
+
+<audio id="music" loop>
+<source src="luna.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openSurprise(){
+start.classList.add("hidden");
+surprise.classList.remove("hidden");
+}
+
+function startJourney(){
+  surprise.classList.add("hidden");
+  journey.classList.remove("hidden");
+
+  const memories = document.querySelectorAll(".memory");
+
+  memories.forEach((img, i) => {
+    setTimeout(() => {
+      img.classList.add("show");
+    }, i * 500);
+  });
+
+  setTimeout(()=>{
+    journey.classList.add("hidden");
+    final.classList.remove("hidden");
+    music.play();
+  }, 7000);
+}
+
+function openGift(){
+final.classList.add("hidden");
+gift.classList.remove("hidden");
+}
+
+function openMarriage(){
+gift.classList.add("hidden");
+marriage.classList.remove("hidden");
+}
+
+function openHug(){
+marriage.classList.add("hidden");
+hug.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
